@@ -1,0 +1,30 @@
+body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}
+
+/* Layout: one centred handheld: score line, LCD screen, d-pad */
+:root{--shell:#24343b;--key:#3a515b;--ink:#1f2b12;--lcd:#a9bf5a;--text:#e8efd9;--food:#7a1f12}
+:root{color-scheme:dark}
+body{background:var(--shell);color:var(--text);font-family:"Hind Siliguri",sans-serif}
+main{max-width:max(420px,min(1100px,calc((100vh - 150px) * 1.333)));margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+header{display:flex;justify-content:space-between;align-items:baseline;font-family:Silkscreen,monospace}
+h1{margin:0;font-size:26px}
+.score{font-size:14px;font-variant-numeric:tabular-nums}
+.screen{position:relative;background:#0f1a1e;border:4px solid #121b1f;border-radius:10px;touch-action:none}
+canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:6px}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(169,191,90,.88);color:var(--ink);text-align:center;padding:12px}
+.msg strong{font:700 22px Silkscreen,monospace}
+button{font:600 16px "Hind Siliguri",sans-serif;color:var(--text);background:var(--key);border:0;border-bottom:4px solid #172328;border-radius:10px;padding:10px 20px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button:focus-visible{outline:3px solid var(--lcd)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center}
+.pad button{font-size:22px;padding:0}
+#up{grid-column:2}#left{grid-row:2;grid-column:1}#down{grid-row:2;grid-column:2}#right{grid-row:2;grid-column:3}
+p{margin:0;text-align:center;font-size:14px}
+.credit{position:absolute;right:8px;bottom:6px;font:11px Silkscreen,monospace;color:#e8efd9;background:rgba(15,26,30,.7);padding:2px 6px;border-radius:4px;pointer-events:none}
+.bar{flex-wrap:wrap;display:flex;gap:8px;justify-content:center}
+.bar button{padding:6px 18px}
+@media (hover:hover) and (pointer:fine){.pad{display:none}}
+/* মোবাইলের বড় screen mode */
+body.big h1,body.big p{display:none}
+body.big header{justify-content:center}
+body.big main{max-width:calc((100dvh - 210px) * 1.333 + 32px);min-height:100dvh;justify-content:center}
+@media (orientation:landscape){body.big .pad{display:none}body.big main{max-width:calc((100dvh - 90px) * 1.333 + 32px)}}
